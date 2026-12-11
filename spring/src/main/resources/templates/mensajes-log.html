@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estadísticas de registros</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body{
+            font-family: 'Times New Roman', Times, serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .grafico{
+            max-width: 650px;
+            margin: 30px auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Estadísticas de registros</h1>
+    <p>Registros vigentes:
+        <strong th:text="${vigentes}"></strong>
+    </p>
+    <p>Registros eliminados:
+        <strong th:text="${eliminados}"></strong>
+    </p>
+    <div id="datos"
+        th:attr="data-vigentes=${vigentes},data-eliminados=${eliminados}"></div>
+    <div class="grafico">
+        <canvas id="graficoRegistros"></canvas>
+    </div>
+    <p>
+        <a th:href="@{/buscador}">Volver al buscador</a>
+    </p>
+    <script>
+        const datos= document.getElementById("datos");
+        const vigentes= Number(datos.dataset.vigentes);
+        const eliminados = Number(datos.dataset.eliminados);
+
+        new Chart(document.getElementById("graficoRegistros"), {
+            type: "bar",
+            data: {
+                labels: ["Vigentes", "Eliminados"],
+                datasets: [{
+                    label: "Cantidad de registros",
+                    data: [vigentes, eliminados]
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {precision: 0}
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

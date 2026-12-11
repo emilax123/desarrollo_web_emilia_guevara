@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración de registros</title>
+    <style>
+        body{
+            font-family: 'Times New Roman', Times, serif;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .registro{
+            border: 1px solid #ccc;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 6px;
+        }
+        .registro img,
+        .registro video{
+            max-width: 100%;
+            max-height: 350px;
+            display: block;
+            margin: 12px 0;
+        }
+        input, button{
+            padding: 8px;
+        }
+        .error{
+            color: red;
+        }
+        .exito{
+            color: green;
+        }
+        .eliminado{
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <h1>Administración de registro</h1>
+    <nav>
+        <a th:href="@{/mensajes-log}">Ver mensajes del log</a> |
+        <a th.href="@{/stats-registros}">Ver estadísticas</a>  |
+        <a th.href="@{/logout}">Cerrar sesión</a>
+    </nav>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <p class="exito" th:if="${exito}" th:text="${exito}"></p>
+    <p th:if="${#lists.isEmpty(registros)}">No hay registros disponibles</p>
+
+    <article class="registro" th:each="registro : ${registros}">
+        <h2>Registro <span th:text="${registro.id}"></span></h2>
+        <p>Fecha del avistamiento:
+            <span th:text="${registro.avistamiento.fechaHora}"></span>
+        </p>
+        <p>Comuna:
+            <span th:text="${registro.avistamiento.voluntario.comuna.nombre}"></span>
+        </p>
+        <p>Email del voluntario:
+            <span th:text="${registro.avistamiento.voluntario.email}"></span>
+        </p>
+        <p>Archivo:
+            <span th:text="${registro.nombreArchivo}"></span>
+        </p>
+        
+        <div th:if="${registro.rutaArchivo != null}">
+            <img
+                th:if="${#strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.jpg')
+                    or #strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.jpeg')
+                    or #strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.png')
+                    or #strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.gif')
+                    or #strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.webp')}"
+                th:src="${registro.rutaArchivo}"
+                th:alt="${registro.nombreArchivo}"
+            >
+            <video
+                th:if="${#strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.mp4')
+                    or #strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.webm')
+                    or #strings.endsWith(#strings.toLowerCase(registro.nombreArchivo), '.ogg')}"
+                controls>
+                <source th:src="${registro.rutaArchivo}">
+                Tu navegador no permite reproducir este video
+            </video>
+        </div>
+        <p class="eliminado" th:if="${registro.eliminado}">
+            Este registro está eliminado
+        </p>
+        <form
+            th:if="${!registro.eliminado}"
+            th:action="@{/admin-registros/{id}/eliminar(id=${registro.id})}"
+            method="post">
+            <label>Motivo de eliminación:
+                <input
+                    type="text"
+                    name="motivo"
+                    minlength="5"
+                    maxlength="200"
+                    required
+                >
+            </label>
+            <button type="submit">Eliminar registro</button>
+        </form>
+    </article>
+</body>
+</html>

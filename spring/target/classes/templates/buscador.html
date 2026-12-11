@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Buscador de avistamientos</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        input, button{
+            padding: 9px;
+            margin:5px 0;
+        }
+
+        #busqueda{
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .avistamiento{
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+
+        .evaluacion{
+            margin-top: 12px;
+        }
+
+        mark{
+            background-color: rgb(255, 220, 255);
+        }
+        .mensaje{
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Buscador de avistamientos</h1>
+    <p>
+        Busca por nombre de ave, voluntario o comuna
+    </p>
+    <input 
+    type="text" 
+    id="busqueda" 
+    placeholder="Escribe para buscar..." 
+    autocomplete="off"
+    >
+    <p id="estado" class="mensaje"></p>
+    <section id="resultados"></section>
+    <script th:src="@{/js/buscador.js}"></script>
+</body>
+</html>
