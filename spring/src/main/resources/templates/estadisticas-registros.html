@@ -1,0 +1,61 @@
+```html
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas de registros</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <h1>Estadísticas de registros</h1>
+
+    <p>
+        Registros vigentes:
+        <strong th:text="${vigentes}">0</strong>
+    </p>
+
+    <p>
+        Registros eliminados:
+        <strong th:text="${eliminados}">0</strong>
+    </p>
+
+    <h2>Distribución de registros</h2>
+
+    <canvas id="graficoRegistros"></canvas>
+
+    <script th:inline="javascript">
+        const vigentes = /*[[${vigentes}]]*/ 0;
+        const eliminados = /*[[${eliminados}]]*/ 0;
+
+        const contexto = document.getElementById("graficoRegistros");
+
+        new Chart(contexto, {
+            type: "bar",
+            data: {
+                labels: ["Vigentes", "Eliminados"],
+                datasets: [
+                    {
+                        label: "Cantidad de registros",
+                        data: [vigentes, eliminados]
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
+```

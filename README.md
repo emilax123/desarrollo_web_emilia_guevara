@@ -1,1 +1,1 @@
-el archivo Tarea2.html no es importante, era la tarea1 copiada y pegada, pero después lo separé en registro y en avistamiento
+aunque algunas carpetas/archivos digan tarea4, en realidad son la tarea5 solo que no les cambié el nombre nunca ups
